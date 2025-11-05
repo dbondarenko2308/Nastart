@@ -8,6 +8,16 @@ $(document).ready(function() {
 		return false
 	})
 
+	$('.nwc-stat__sidebar--top').on('click', function() {
+		$(this).toggleClass('active')
+		$('.nwc-stat__sidebar--info').toggleClass('active')
+	})
+
+		$('.nwc-stat__sidebar--info h5').on('click', function() {
+		$(this).parent().removeClass('active')
+		$('.nwc-stat__sidebar--top').removeClass('active')
+	})
+
 	var slider = new Swiper('.nwc-stat__slider', {
 		slidesPerView: 1,
 
@@ -67,41 +77,43 @@ $(document).ready(function() {
 		}
 	})
 
-	$(function() {
+	$(function () {
 		const $titles = $('[data-scroll-title]')
 		const $sides = $('[data-scroll-side]')
-		const offset = 150
+		const offset = 200 
 
-		$(window).on('scroll', function() {
-			const scrollTop = $(this).scrollTop()
-			let currentIndex = 0
+		function onScroll() {
+			const scrollTop = $(window).scrollTop() + offset
+			let currentIndex = -1
 
-			$titles.each(function(index) {
-				const top = $(this).offset().top - offset
-				const bottom = top + $(this).outerHeight()
+			$titles.each(function (index) {
+				const top = $(this).offset().top
+				const nextTop = $titles.eq(index + 1).offset()?.top || Number.MAX_VALUE
 
-				if (scrollTop >= top && scrollTop < bottom) {
+		
+				if (scrollTop >= top && scrollTop < nextTop) {
 					currentIndex = index
 					return false
 				}
 			})
 
-			if (currentIndex >= $sides.length) {
-				currentIndex = $sides.length - 1
+			if (currentIndex !== -1) {
+				$sides.removeClass('active').eq(currentIndex).addClass('active')
+			} else if (scrollTop < $titles.first().offset().top) {
+		
+				$sides.removeClass('active').first().addClass('active')
 			}
+		}
 
-			$sides.removeClass('active')
-			$sides.eq(currentIndex).addClass('active')
-		})
+		$(window).on('scroll', onScroll)
+		onScroll()
 
-		$sides.on('click', function() {
+		$sides.on('click', function () {
 			const index = $(this).index('[data-scroll-side]')
-			const target = $titles.eq(index)
-			if (target.length) {
+			const $target = $titles.eq(index)
+			if ($target.length) {
 				$('html, body').animate(
-					{
-						scrollTop: target.offset().top - 100
-					},
+					{ scrollTop: $target.offset().top - (offset - 20) },
 					500
 				)
 			}

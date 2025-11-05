@@ -89,6 +89,12 @@ a img {
   margin-bottom: 50px;
   gap: 65px;
 }
+@media only screen and (max-width: 991px) {
+  .nwc-stat__top {
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+}
 .nwc-stat__top span {
   display: block;
   color: rgb(130, 130, 130);
@@ -108,6 +114,11 @@ a img {
   right: -35px;
   top: 50%;
   transform: translateY(-50%);
+}
+@media only screen and (max-width: 991px) {
+  .nwc-stat__top span:before {
+    right: -17px;
+  }
 }
 .nwc-stat__bg {
   display: flex;
@@ -132,6 +143,8 @@ a img {
 @media only screen and (max-width: 991px) {
   .nwc-stat__block h2 {
     font-size: 32px;
+    margin-bottom: 50px;
+    margin-top: 80px;
   }
 }
 .nwc-stat__block h4 {
@@ -143,6 +156,7 @@ a img {
 @media only screen and (max-width: 991px) {
   .nwc-stat__block h4 {
     font-size: 20px;
+    margin-top: 35px;
   }
 }
 .nwc-stat__block h5 {
@@ -183,6 +197,11 @@ a img {
   top: 5px;
   border-radius: 50%;
 }
+@media only screen and (max-width: 991px) {
+  .nwc-stat__block ul li:before {
+    top: 7px;
+  }
+}
 .nwc-stat__block ol {
   padding-left: 20px;
   margin: 30px 0;
@@ -207,7 +226,7 @@ a img {
 }
 @media only screen and (max-width: 991px) {
   .nwc-stat__section {
-    margin-top: 50px;
+    margin-top: 80px;
   }
 }
 .nwc-stat__block {
@@ -302,11 +321,42 @@ a img {
   position: -webkit-sticky;
   position: sticky;
   top: 20px;
+  order: 1;
+}
+.nwc-stat__sidebar--top {
+  display: none;
+}
+@media only screen and (max-width: 991px) {
+  .nwc-stat__sidebar--top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .nwc-stat__sidebar--top svg {
+    transform: rotate(180deg);
+    transition: 300ms;
+  }
+  .nwc-stat__sidebar--top.active svg {
+    transform: rotate(0);
+  }
+}
+@media only screen and (max-width: 991px) {
+  .nwc-stat__sidebar--info {
+    display: none;
+  }
+  .nwc-stat__sidebar--info.active {
+    display: block;
+    margin-top: 20px;
+  }
 }
 @media only screen and (max-width: 1400px) {
   .nwc-stat__sidebar {
-    order: -1;
     position: relative;
+    padding: 20px;
+    top: 0;
+    margin-bottom: 80px;
   }
 }
 .nwc-stat__sidebar h5 {
@@ -315,6 +365,12 @@ a img {
   font-size: 20px;
   font-weight: 600;
   cursor: pointer;
+}
+@media only screen and (max-width: 991px) {
+  .nwc-stat__sidebar h5 {
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
 }
 .nwc-stat__sidebar h5:last-child {
   margin-bottom: 0;
@@ -331,13 +387,19 @@ a img {
   gap: 20px;
   font-size: 18px;
 }
+.nwc-stat__citata p {
+  font-style: italic;
+}
 @media only screen and (max-width: 991px) {
-  .nwc-stat__citata {
+  .nwc-stat__citata p {
     font-size: 15px;
   }
 }
-.nwc-stat__citata p {
-  font-style: italic;
+@media only screen and (max-width: 991px) {
+  .nwc-stat__citata b {
+    font-size: 15px;
+    font-weight: 400;
+  }
 }
 .nwc-stat__video {
   display: grid;
@@ -350,6 +412,7 @@ a img {
   .nwc-stat__video {
     grid-template-columns: 1fr;
     grid-gap: 20px;
+    margin: 50px 0 80px;
   }
 }
 .nwc-stat__video--frame {
@@ -382,11 +445,22 @@ a img {
   align-items: center;
   gap: 20px;
 }
+@media only screen and (max-width: 991px) {
+  .nwc-stat__tabs--top {
+    gap: 10px;
+  }
+}
 .nwc-stat__tabs--top span {
   padding: 10px 20px;
   border: 1px solid #828282;
   font-size: 18px;
   cursor: pointer;
+}
+@media only screen and (max-width: 991px) {
+  .nwc-stat__tabs--top span {
+    font-size: 15px;
+    white-space: nowrap;
+  }
 }
 .nwc-stat__tabs--top span.active {
   color: #fff;
