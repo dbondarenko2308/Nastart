@@ -9,7 +9,7 @@ $(document).ready(function() {
 	})
 
 	var slider = new Swiper('.nwc-stat__slider', {
-		slidesPerView: 3,
+		slidesPerView: 1,
 
 		spaceBetween: 20,
 		loop: true,
